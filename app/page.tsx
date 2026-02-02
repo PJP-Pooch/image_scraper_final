@@ -218,7 +218,7 @@ export default function Home() {
   const totalImages = results.reduce((sum, r) => sum + (r.images?.length || 0), 0);
 
   return (
-    <div className="flex bg-gray-50 min-h-screen font-sans text-gray-900">
+    <div className="flex bg-white min-h-screen text-[#071D49]" style={{ fontFamily: "'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" }}>
       {/* Sidebar - Configuration */}
       <aside className="w-96 bg-white border-r border-gray-200 flex flex-col shadow-xl z-10 h-screen sticky top-0 overflow-y-auto">
         <div className="p-6 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
@@ -231,7 +231,7 @@ export default function Home() {
         <div className="p-6 space-y-6 flex-1">
           {/* API Key Section */}
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Firecrawl API Key</label>
+            <label className="text-xs font-semibold text-[#071D49] uppercase tracking-wider">Firecrawl API Key</label>
             <input
               type="password"
               value={apiKey}
@@ -243,7 +243,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider flex justify-between">
+            <label className="text-xs font-semibold text-[#071D49] uppercase tracking-wider flex justify-between">
               <span>Target URLs</span>
               <span className="text-gray-400 font-normal normal-case">One per line</span>
             </label>
@@ -251,7 +251,7 @@ export default function Home() {
               value={urls}
               onChange={(e) => setUrls(e.target.value)}
               placeholder="https://example.com/product/1..."
-              className="w-full h-48 px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-y"
+              className="w-full h-48 px-3 py-2 bg-white border border-[#9CA5B6]/30 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#071D49]/20 focus:border-[#071D49] transition-all resize-y"
               spellCheck={false}
             />
             <div className="flex items-center gap-2">
@@ -262,25 +262,25 @@ export default function Home() {
                   onChange={handleFileUpload}
                   className="hidden"
                 />
-                <div className="px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-colors text-center font-medium">
+                <div className="px-3 py-2 bg-white border border-[#9CA5B6]/30 rounded-full text-xs text-[#071D49] hover:bg-[#9CA5B6]/10 hover:border-[#071D49] transition-colors text-center font-medium">
                   📄 Upload CSV
                 </div>
               </label>
               {urls && (
                 <button
                   onClick={() => setUrls('')}
-                  className="px-3 py-2 bg-white border border-gray-200 rounded-lg text-xs text-gray-600 hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition-colors font-medium"
+                  className="px-3 py-2 bg-white border border-[#9CA5B6]/30 rounded-full text-xs text-[#071D49] hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition-colors font-medium"
                   title="Clear URLs"
                 >
                   Clear
                 </button>
               )}
             </div>
-            <p className="text-[10px] text-gray-400">Upload a CSV file with URLs or paste them directly above</p>
+            <p className="text-[10px] text-[#9CA5B6]">Upload a CSV file with URLs or paste them directly above</p>
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Max Images per URL</label>
+            <label className="text-xs font-semibold text-[#071D49] uppercase tracking-wider">Max Images per URL</label>
             <input
               type="number"
               value={maxImages}
@@ -307,14 +307,14 @@ export default function Home() {
           </button>
 
           {error && (
-            <div className="p-3 bg-red-50 border border-red-100 rounded-lg text-red-600 text-xs">
+            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-xs">
               {error}
             </div>
           )}
 
           {progress && (
             <div className="space-y-2">
-              <div className="flex justify-between text-xs text-gray-600">
+              <div className="flex justify-between text-xs text-[#071D49]">
                 <span>Scraping progress</span>
                 <span className="font-medium">{progress.current} / {progress.total}</span>
               </div>
@@ -324,14 +324,14 @@ export default function Home() {
                   style={{ width: `${(progress.current / progress.total) * 100}%` }}
                 />
               </div>
-              <p className="text-[10px] text-gray-500 truncate">
+              <p className="text-[10px] text-[#9CA5B6] truncate">
                 Currently scraping: {progress.url}
               </p>
             </div>
           )}
         </div>
 
-        <div className="p-4 border-t border-gray-100 text-[10px] text-center text-gray-400">
+        <div className="p-4 border-t border-[#9CA5B6]/20 text-[10px] text-center text-[#9CA5B6]">
           Powered by Firecrawl
         </div>
       </aside>
@@ -339,9 +339,9 @@ export default function Home() {
       {/* Main Content - Results */}
       <main className="flex-1 p-8 overflow-y-auto">
         <header className="flex justify-between items-center mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">
+          <h2 className="text-2xl font-bold text-[#071D49]">
             Results
-            {results.length > 0 && <span className="ml-3 px-2 py-1 bg-blue-50 text-blue-700 text-sm font-medium rounded-full align-middle">{results.length} URLs</span>}
+            {results.length > 0 && <span className="ml-3 px-2 py-1 bg-[#071D49]/10 text-[#071D49] text-sm font-medium rounded-full align-middle">{results.length} URLs</span>}
           </h2>
 
           <div className="flex gap-3">
@@ -357,7 +357,7 @@ export default function Home() {
             <button
               onClick={downloadCSV}
               disabled={selectedImages.size === 0}
-              className="px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm"
+              className="px-4 py-2 bg-[#071D49] text-white rounded-full text-sm font-medium hover:bg-[#071D49]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm"
             >
               <Download size={16} />
               Download CSV ({selectedImages.size})

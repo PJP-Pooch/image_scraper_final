@@ -51,7 +51,7 @@ export async function POST(req: Request) {
             const scrapeResult = await app.scrapeUrl(trimmedUrl, {
               formats: ['extract'],
               extract: {
-                schema: schema,
+                schema: schema as any,
                 prompt: "Return a list of all high quality product image URLs from the page. Include the main product image and gallery images."
               }
             });
